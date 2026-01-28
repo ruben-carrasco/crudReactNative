@@ -1,24 +1,40 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Stack } from "expo-router";
+import { configure } from "mobx";
+import "reflect-metadata";
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+// Configurar MobX
+configure({
+  enforceActions: "never",
+  computedRequiresReaction: false,
+  reactionRequiresObservable: false,
+  observableRequiresReaction: false,
+});
+
+
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack>
+      <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+      <Stack.Screen
+        name="persona/[id]"
+        options={{
+          headerShown: true,
+          headerStyle: { backgroundColor: "#2196F3" },
+          headerTintColor: "#fff",
+          headerTitle: "Gestionar Persona"
+        }}
+      />
+      <Stack.Screen
+        name="departamento/[id]"
+        options={{
+          headerShown: true,
+          headerStyle: { backgroundColor: "#2196F3" },
+          headerTintColor: "#fff",
+          headerTitle: "Gestionar Departamento"
+        }}
+      />
+    </Stack>
   );
 }
